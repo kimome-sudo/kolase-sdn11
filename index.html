@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kegiatan SDN 11 Simpang Pematang</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffebee, #fffde7, #e8f5e9, #e3f2fd);
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #6a5acd;
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+    .collage {
+      width: 600px;
+      height: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-areas:
+        "a a b"
+        "c d d"
+        "e f g";
+      gap: 8px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .collage div {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #f8f8f8;
+    }
+    .collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 5px solid white;
+      border-radius: 10px;
+    }
+    input[type=file] {
+      margin: 15px 0;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #6a5acd;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #836fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kegiatan SDN 11 Simpang Pematang</h1>
+  <input type="file" id="fileInput" multiple accept="image/*" />
+  <div class="collage" id="collage">
+    <div style="grid-area: a"></div>
+    <div style="grid-area: b"></div>
+    <div style="grid-area: c"></div>
+    <div style="grid-area: d"></div>
+    <div style="grid-area: e"></div>
+    <div style="grid-area: f"></div>
+    <div style="grid-area: g"></div>
+  </div>
+  <button id="downloadBtn">Unduh Kolase</button>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const collageDivs = document.querySelectorAll('.collage div');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    fileInput.addEventListener('change', e => {
+      const files = Array.from(e.target.files).slice(0, 7);
+      files.forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          collageDivs[i].innerHTML = '';
+          collageDivs[i].appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      html2canvas(document.querySelector(".collage")).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'kolase-sdn11.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    });
+
+    // load html2canvas dynamically
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
